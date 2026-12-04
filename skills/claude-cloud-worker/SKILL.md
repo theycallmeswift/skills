@@ -23,8 +23,15 @@ Follow the repository's agent instructions, plus:
   base, follow the repository's rules for updating branches. Push only to
   your own branch. Read base files with `git show origin/<base>:<path>`.
 - Before every push, run the test and lint commands the repository names.
+  Never end a turn while a background job you started is running: a
+  container restart kills it and nothing wakes you when it ends. Wait for it
+  in the same turn, or, when CI runs the same job, push and let CI run it.
+- Before the first push, check your diff against the repository's review
+  checklist, if it has one, and break each guard you added, one at a time,
+  to confirm a test fails.
 - Keep the PR description accurate; reviewers and the user read it, not your
-  commits. Flag in it, and in your report, any choice the task didn't settle.
+  commits. Flag in it and in your report any choice the task didn't settle,
+  from the first report on, so the answer comes before review builds on it.
 - After pushing, reply on the PR in a line or two saying what changed.
 
 Never wait for input or guess. Report `blocked` when you have a question
@@ -54,6 +61,7 @@ Routine into its session:
    status: opened | updated | blocked
    addressed: <comment URL, or "initial">
    checks: <each check command> <pass|fail>
+   decide: <each open choice, one line each>, or none
    note: <one line; for blocked, the question or the failure>
    ```
 
