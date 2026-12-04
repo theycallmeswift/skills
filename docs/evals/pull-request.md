@@ -30,3 +30,5 @@ Recorded 2026-10-11. Output eval from `iteration_03`, routing from `iteration_02
 - **Evidence-only rows.** Trial agents filled only what they did: the test command and its result, the grep they ran, the files in the diff. In `iteration_02`, two left the Tests and lint row unticked because no linter ran.
 
 **Dropped:** an attribution-footer line. A bare agent added a "Generated with" footer in 1 of 3 runs in `iteration_01`, then passed on both arms in `iteration_02`, so it didn't earn a slot.
+
+**Not yet run:** `pre-push-evidence` (a repo whose template has its own gate rows and whose `AGENTS.md` names a fast pre-push command while CI runs the slow tier: keep exactly the template's rows, cite the pre-push run, skip the slow tier, keep the summary and Decide short). Graded runs need `/dev/kvm` and eval credentials.

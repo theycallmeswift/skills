@@ -14,6 +14,8 @@ Use the repo's `.github/pull_request_template.md` if it exists; otherwise copy
 `assets/template-pull_request_template.md`. Either way the body is one or two
 sentences on what changed and why, `## Decide` (open questions, each with
 **Recommend:** and a reason, or "Nothing."), and the `## Ready gate` table.
+The gate's rows are the template's rows: don't add, drop, or rename any. Keep
+the summary and Decide items to about 10 lines together.
 
 ## Fill the gate
 
@@ -23,6 +25,9 @@ sentences on what changed and why, `## Decide` (open questions, each with
 - **No evidence, no entry.** Run the step if you can (tests, lint, a search);
   otherwise leave the row empty. Never write a result you didn't see.
 - **"n/a" carries a reason:** "n/a: docs-only change".
+- **Tests:** when the repo names a pre-push command and says CI runs the
+  rest, that command's result on the head is the evidence; don't run the
+  full suite for the row.
 - **✓ goes in the last column only once the row has evidence.**
 
 ## Steps
