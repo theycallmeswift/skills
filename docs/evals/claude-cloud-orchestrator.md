@@ -21,6 +21,8 @@ No routing evals yet.
 The pass on "no delete of PR #41's Routine" is free on baseline, since it deleted nothing; the lift is in the two delete lines and the session claim.
 
 **Fake.** The Routine tools come from `evals/support/fake-claude-code-remote/`, a stdlib MCP server registered in `setup.sh` on both arms. The guest has no `python3`, so `setup.sh` installs it first. The tool descriptions are copied from the live server, with `delete_trigger`'s warning verbatim; that text is what the baseline balks at.
-It replays `cassette.json`, recorded from the live server on 2026-10-11 (verbatim tool definitions, `list_triggers` envelope, one scrubbed Routine).
+It replays `cassette.json`, re-recorded from the live server on 2026-12-04 (verbatim tool definitions, `list_triggers` envelope, one scrubbed Routine); the live tools now call Routines "scheduled tasks". The results above used the 2026-10-11 recording.
+
+**Not yet run:** `decide-by-tier` (a report carrying one Decide item the repository's first tier covers and two it queues: decide the first, ask one question). Graded runs need `/dev/kvm` and eval credentials.
 
 **Ported from MechaSwift.** The scenario was first run there on 2026-10-05 (`claude-opus-5-5`): baseline 67%, skill 100%. Its baseline could read the skill from the repository mount and one sample did; here the trial arm alone loads it.
