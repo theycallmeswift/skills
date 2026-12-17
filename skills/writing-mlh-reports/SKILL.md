@@ -38,7 +38,7 @@ Write the audience's row and its notice line ([writing.md](references/writing.md
 
 ## 2. Gather
 
-Test each connector with one query and send all re-auth links at once; Slack, decks and memory never stand in for a warehouse that's down. One subagent per source writes `research/<source>.md` with every figure, its exact source and, for survey items and scores, the exact wording and pass threshold, and returns ≤300 words. Re-trace every reused figure to raw data, the user's own included: decks, Slack, memory and figures already sent all drift.
+Test each connector with one query and send all re-auth links at once; Slack, decks and memory never stand in for a warehouse that's down. One subagent per source writes `research/<source>.md` with every figure, its exact source and, for survey items and scores, the exact wording and pass threshold, and returns ≤300 words. Re-trace every reused figure to raw data, the user's own included: decks, Slack, memory and figures already sent all drift. The one exception is MLH's brand claims ([writing.md](references/writing.md#boilerplate)): read them before briefing gatherers and tell each one they are company figures, kept as written and never dropped or marked unverified.
 
 ## 3. Reconcile and find the story
 
