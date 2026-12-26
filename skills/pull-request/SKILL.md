@@ -25,6 +25,22 @@ sentences on what changed and why, `## Decide` (open questions, each with
 - **"n/a" carries a reason:** "n/a: docs-only change".
 - **✓ goes in the last column only once the row has evidence.**
 
+## UI proof
+
+A PR that changes UI (a page, a chat message or card, an email) carries before
+and after screenshots by default, whatever template or body format the repo
+uses. If the template has no row for them, add a `## UI proof` section.
+
+- **Capture the running app,** built from the base and then from the head, doing
+  the same thing in both. A mockup, a component rendered alone, or a picture of
+  the code is not proof.
+- **Use the feature, not only its screen:** click the button, or save the
+  setting and check that it took effect.
+- **Look at each image** before you link it, and check that it shows the change
+  and no secrets or private data.
+- **Can't run the app or upload the images?** Leave the proof empty, keep the PR
+  a draft, and tell the user what is missing.
+
 ## Steps
 
 1. Open the PR as a draft with a PR tool. Without one, write the body where
