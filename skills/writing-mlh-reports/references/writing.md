@@ -64,10 +64,19 @@ Reuse as written, swapping bracketed parts; the "data below comes from" sentence
 - MLH internal: ***Internal to MLH. Not for sharing outside the team.***
 - Investor: ***Confidential. Prepared for MLH investors; not for further distribution.***
 
-**Brand claim bases:** "15% of software engineers" = ~5M developers in MLH's database vs ~35M worldwide; "1,500+ hackathons a year" = annualized projection across all formats; "3.5M developers on DEV" = registered members, per the DEV team.
+**Brand claims** are MLH's own company figures. Use them as written in the intro, a community overview and presenter notes. Never drop one, flag it "no method" or mark it unverified because the warehouse or a deck shows a different number; when a source disagrees, record the difference in `reconcile.md` and keep the claim.
+
+| Claim | Basis |
+|---|---|
+| "15% of software engineers" got their start with MLH | ~5M developers in MLH's database vs ~35M worldwide. Older decks say 10%; use 15%. |
+| "1,500+ hackathons a year" | Annualized projection across all formats |
+| "3.5M developers on DEV" | Registered members, per the DEV team |
+| "5M+" in the MLH + DEV community | All MLH and DEV accounts. Older decks say "1M+ hackers" or "1.2M members", which count hackers only. |
+| "100+ countries" | Company claim across all programs; one program's country count is lower and doesn't contradict it |
+| "1 in 3 US CS graduates joins MLH" | Hackcon 2025 keynote. The calculation isn't written down: say it, and tell the user the basis is the keynote. |
 
 **Reach facts** for findings (as of Nov 2026):
 
 - 56% of census respondents have introduced or started using a technology they learned at a hackathon at work (Season Census, Oct 2026, attention-check passers, n=3,366; Q: "After learning a technology at a hackathon, have you ever introduced or started using it at work?"). Never "alumni", "MLH-learned" or "into production".
 - 1,898 events in 2026 across all formats, about 470 of them listed Hacktoberfest Fests (381 held); about 306 a year are hackathon-format.
-- Unverified until traced: 1 in 3 US CS graduates joins MLH (Hackcon 2025 keynote); 45% discover dev tools at hackathons vs 12% via ads (wave unknown); 10M monthly DEV uniques (Mar 2026 shows 6.8M, sampled).
+- Unverified until traced: 45% discover dev tools at hackathons vs 12% via ads (wave unknown); 10M monthly DEV uniques (Mar 2026 shows 6.8M, sampled).
