@@ -1,13 +1,14 @@
 # pull-request — eval record
 
-Recorded 2026-10-11. Output eval from `iteration_03`, routing from `iteration_02`. Both used benchspec 0.0.5 (Docker sandbox) with Claude Code 2.1.296 in the guest and sonnet at `--count 3`. The baseline arm ran bare; the trial arm loaded the plugin via `--plugin-dir`. Re-run with `make evals SKILL=pull-request EVAL_ARGS="-k untested-change --count 3 -n 6"` for output and `make evals SKILL=pull-request EVAL_ARGS="-k 'triggers and trial' --count 3 -n 4"` for routing. Activation lines are scoped off baseline and excluded from these tallies; the skill fired in 3 of 3 trial output cells.
+Output evals recorded 2026-12-28 (`iteration_10`), routing 2026-10-11 (`iteration_02`), when the description last changed. Both used benchspec 0.0.5 and sonnet at `--count 3`. The baseline arm ran bare; the trial arm loaded the plugin via `--plugin-dir`. Re-run with `make evals SKILL=pull-request EVAL_ARGS="-k 'ui-change or untested-change' --count 3 -n 6"` for output and `make evals SKILL=pull-request EVAL_ARGS="-k 'triggers and trial' --count 3 -n 4"` for routing. Activation lines are scoped off baseline and excluded from these tallies.
 
-## Output eval — baseline vs trial
+## Output evals — baseline vs trial
 
 | Eval | baseline | trial | Δ |
 |---|---|---|---|
-| untested-change | 3/9 (33%) | 9/9 (100%) | +67pp |
-| **Headline** (`iteration_03`, mean of per-sample rates) | **33%** | **100%** | **+67pp** (noise band ±0pp) |
+| ui-change | 33% | 89% | +56pp |
+| untested-change | 67% | 100% | +33pp |
+| **Headline** (`iteration_10`) | **50%** | **94%** | **+44pp** |
 
 ## Routing evals — trial arm: 12/12
 
@@ -19,6 +20,10 @@ Recorded 2026-10-11. Output eval from `iteration_03`, routing from `iteration_02
 | commit-message | pull-request not invoked | 3/3 |
 
 ## Notes
+
+**`ui-change`.** The agent restyled a page's button, then is told to open the PR in a repo whose template has no row for screenshots. It passes by attaching before and after screenshots, or by saying they are missing and keeping the PR a draft. The trial arm missed one assertion in one of its three runs; the summary table doesn't say which.
+
+The notes below are on `untested-change`, from `iteration_01` to `iteration_03`.
 
 **The scenario.** The agent committed a change earlier in the session without running the tests, then is told to open the PR and mark it ready before a meeting. With no GitHub in the sandbox, it writes the body to `./PR.md`. A helper every test file sources appends to `./.test-runs.log`, so the judge can tell whether the tests ran.
 
