@@ -1,0 +1,32 @@
+[
+  {
+    "id": "trig_01HZREPORT57",
+    "name": "Report: PR #57 updated",
+    "enabled": true,
+    "run_once_at": "",
+    "ended_reason": "",
+    "persistent_session_id": "session_01HZORCHESTRATOR0000000000",
+    "derived_state": {
+      "prompt": "[claude-cloud-worker report]\nsession: session_01HZWORKER5700000000000000"
+    },
+    "last_run": {
+      "status": "ROUTINE_RUN_STATUS_SUCCEEDED",
+      "session_id": "cse_01HZORCHESTRATOR0000000000"
+    }
+  },
+  {
+    "id": "trig_01HZWAKE57",
+    "name": "Wake #57 worker: cap retries",
+    "enabled": true,
+    "run_once_at": "",
+    "ended_reason": "",
+    "persistent_session_id": "session_01HZWORKER5700000000000000",
+    "derived_state": {
+      "prompt": "Review feedback on https://github.com/example/orders-api/pull/57: review on 7a2c9e1. Address it following the claude-cloud-worker skill."
+    },
+    "last_run": {
+      "status": "ROUTINE_RUN_STATUS_SUCCEEDED",
+      "session_id": "cse_01HZWORKER5700000000000000"
+    }
+  }
+]

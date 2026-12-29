@@ -16,11 +16,12 @@ you're not in a cloud session: stop and tell the user.
 
 - **Wake workers with Routines.** PR events don't reliably reach workers, and
   sessions can't `SendMessage` each other. A Routine bound to a session
-  arrives as a user turn: `create_trigger` with `persistent_session_id` and
-  no schedule, then `fire_trigger`. `update_trigger` can't change its prompt
-  from your session, so delete and recreate one to fix it. Delete a wake
-  Routine only after the worker's next report; deleting it right after firing
-  can drop the delivery.
+  arrives as a user turn: `create_trigger` with `persistent_session_id` and no
+  schedule, then `fire_trigger` in the same turn: an unfired Routine wakes no
+  one. Then confirm with `get_session` that the worker is running.
+  `update_trigger` can't change its prompt from your session, so delete and
+  recreate one to fix it. Delete a wake Routine only after the worker's next
+  report; deleting it right after firing can drop the delivery.
 - **Your context isn't durable.** It gets summarized, and the container can
   restart. GitHub and the sessions are the record; trust them over your
   notes. Note what they can't hold as it happens: the user's decisions and
@@ -105,6 +106,9 @@ field. Then:
 - **`opened` or `updated`:** review the PR (below).
 - **`blocked`:** answer and wake the worker, or take it to the user if it's
   their call.
+- **Open `decide` items:** settle them now
+  ([Bring decisions to the user](#bring-decisions-to-the-user)), before
+  review builds on the choice.
 
 Then delete the report's Routine and the wake Routine it answers. The
 report's id is the `trigger_id` in the notification's footer. Deleting a
@@ -144,12 +148,15 @@ session.
 
 ## Review a worker's PR
 
+If the repository has a review doc, follow it over this section.
+
 Start a fresh subagent that didn't write the code, on the strongest model.
 It reviews the PR merged with the current base against the issue's
 acceptance criteria, scope, and spec requirements (or the task's done
 criteria); the repository's review, testing, and style guidance; and CI on
-the current head, including failing jobs' logs. Give it the user's standing
-rules in their words; they override the repository's guidance. It's
+the current head, including failing jobs' logs. CI is the test evidence: the
+reviewer runs only targeted tests, never the full suite. Give it the user's
+standing rules in their words; they override the repository's guidance. It's
 read-only: it posts and pushes nothing and reports denied actions instead of
 working around them. Other reviewers share its container, so it works in its
 own scratch directory and worktree, removes them when done, stops only
@@ -161,13 +168,22 @@ verdict: CLEAN | CHANGES NEEDED
 ```
 
 Post the findings as one `event: COMMENT` review on the reviewed commit,
-inline where line-specific, continue from step 2 of
-[Request a change](#request-a-change), and repeat until clean. Nits alone
-count as clean: leave them for the user. New work gets a fresh reviewer; a
-push that only applies earlier findings you check against them yourself, and
-that counts as the review. Tell a running reviewer if the base or a related
-PR changes. Reviewers can stop without notice: confirm one is running from
-its task status before saying so.
+inline where line-specific, and continue from step 2 of
+[Request a change](#request-a-change).
+
+- **One review per PR.** If another orchestrator already reviews it, don't.
+- **Round 1 lists every finding in one pass.** Have the reviewer try every
+  probe of each kind, not stop at the first problem.
+- **Two rounds at most.** Round 2 checks only the changes: each finding
+  against its fix and the lines the fix touched. Run a third only for a real
+  defect found there. A push that only applies earlier findings you check
+  against them yourself; that counts as the round.
+- **Nits never block.** A PR with only nits is clean: the worker applies
+  them in its next push, if it has one, and you list the rest at hand-off.
+
+New work gets a fresh reviewer. Tell a running reviewer if the base or a
+related PR changes. Reviewers can stop without notice: confirm one is running
+from its task status before saying so.
 
 ## Hand off and retire
 
@@ -185,6 +201,15 @@ a skipped check isn't green.
    pickup.
 5. Start the next task the user gave you, if nothing blocks it.
 
+If the repository has you merge or enable auto-merge and uses a merge queue,
+enqueue the non-draft PR with
+`PUT /repos/<owner>/<repo>/pulls/<number>/ccr/auto_merge` (`merge_method` as
+the repository merges), which waits for pending checks. The PR's `auto_merge`
+field stays empty; read `merged` on the PR and its issue events instead. A
+`removed_from_merge_queue` event without a merge means the queue rejected it:
+find the failed merge-group run, [request a fix](#request-a-change), and
+enqueue again.
+
 When the PR merges or closes, retire its worker without asking: delete its
 triggers (`list_triggers` shows them by `persistent_session_id`; workers
 sometimes schedule their own) and archive its session.
@@ -201,6 +226,9 @@ bound to it.
 
 The user reads chat between other work; make each ask easy to answer:
 
+- If the repository sorts decisions into tiers, sort each one before
+  asking. Decide what the first tier covers and tell the user in a line
+  afterwards. Ask queued questions one at a time, never batched.
 - Put each question in a chat message with the stakes, the options, and your
   recommendation and why, never only in a dialog: notifications and restarts
   close dialogs unanswered.
